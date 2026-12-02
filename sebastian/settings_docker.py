@@ -93,7 +93,9 @@ if SENTRY_DSN != "":
             )
         ],
         traces_sample_rate=1.0,
-        send_default_pii=False,
+        # sentry-sdk 3 replaced send_default_pii with data_collection, and
+        # collects user info by default. Keep user identity and cookies out.
+        data_collection={"user_info": False, "cookies": {"mode": "off"}},
         environment=ENVIRONMENT,
         before_send=before_send,
     )
