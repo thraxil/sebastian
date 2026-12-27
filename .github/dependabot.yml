@@ -4,12 +4,6 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    groups:
-      # psycopg and psycopg-binary must be the same version
-      psycopg:
-        patterns:
-          - "psycopg"
-          - "psycopg-binary"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
