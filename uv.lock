@@ -331,7 +331,7 @@ requires-dist = [
     { name = "django-smoketest", specifier = "==1.2.2" },
     { name = "factory-boy", specifier = "==3.3.3" },
     { name = "gunicorn", specifier = "==27.0.1" },
-    { name = "psycopg", extras = ["binary"], specifier = ">=3.3.10" },
+    { name = "psycopg", extras = ["binary"], specifier = ">=3.3.11" },
     { name = "sentry-sdk", specifier = "==3.1.0" },
     { name = "whitenoise", specifier = "==6.12.0" },
 ]
