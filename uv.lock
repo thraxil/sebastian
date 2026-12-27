@@ -229,6 +229,11 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/fb/b2/6d06a808607fd17bd53f2ea5af1f743b59ec798b3619d4fec29e6804f826/psycopg-3.3.11-py3-none-any.whl", hash = "sha256:df7bcaeacddfe33dd05bf8d83b1ea575af3a1f79346f6a675f5f78d32eccc94e", size = 229589, upload-time = "2026-12-23T12:48:32.824Z" },
 ]
 
+[package.optional-dependencies]
+binary = [
+    { name = "psycopg-binary", marker = "implementation_name != 'pypy'" },
+]
+
 [[package]]
 name = "psycopg-binary"
 version = "3.3.11"
@@ -304,8 +309,7 @@ dependencies = [
     { name = "django-smoketest" },
     { name = "factory-boy" },
     { name = "gunicorn" },
-    { name = "psycopg" },
-    { name = "psycopg-binary" },
+    { name = "psycopg", extra = ["binary"] },
     { name = "sentry-sdk" },
     { name = "whitenoise" },
 ]
@@ -327,8 +331,7 @@ requires-dist = [
     { name = "django-smoketest", specifier = "==1.2.2" },
     { name = "factory-boy", specifier = "==3.3.3" },
     { name = "gunicorn", specifier = "==27.0.1" },
-    { name = "psycopg", specifier = ">=3.3.10" },
-    { name = "psycopg-binary", specifier = ">=3.3.10" },
+    { name = "psycopg", extras = ["binary"], specifier = ">=3.3.10" },
     { name = "sentry-sdk", specifier = "==3.1.0" },
     { name = "whitenoise", specifier = "==6.12.0" },
 ]
